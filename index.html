@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Witch Escape: English Grammar Quest</title>
+    <style>
+        :root {
+            --bg-purple: #f3e8ff;
+            --main-purple: #9333ea;
+            --dark-purple: #581c87;
+            --light-purple: #e9d5ff;
+            --pastel-pink: #fbcfe8;
+            --pastel-blue: #bae6fd;
+            --pastel-cream: #fef3c7;
+            --pastel-green: #bbf7d0;
+            --pastel-red: #fecaca;
+            --gold: #f59e0b;
+            --white: #ffffff;
+            --shadow: 0 8px 20px rgba(88, 28, 135, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', 'Prompt', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-purple), #e0e7ff, var(--pastel-pink));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Sparkle Background Animations */
+        .sparkle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatSparkle 4s infinite ease-in-out;
+        }
+
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.3); opacity: 0.8; }
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 600px;
+            min-height: 90vh;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            border: 4px solid var(--light-purple);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            margin: 10px;
+        }
+
+        /* Header UI */
+        .header-bar {
+            background: linear-gradient(to right, var(--dark-purple), var(--main-purple));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Screens Base */
+        .screen {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start Screen */
+        .witch-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+        }
+
+        .main-title {
+            color: var(--dark-purple);
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px var(--pastel-pink);
+        }
+
+        .subtitle {
+            color: #6b21a8;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .story-box {
+            background: var(--pastel-cream);
+            border: 2px dashed var(--gold);
+            padding: 15px;
+            border-radius: 16px;
+            color: #78350f;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--main-purple), var(--dark-purple));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+            transition: all 0.2s;
+            margin: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 16px rgba(147, 51, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--pastel-blue), #38bdf8);
+            color: #0369a1;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #4ade80, #16a34a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+
+        /* Level Select Screen */
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 12px;
+            width: 100%;
+            max-width: 450px;
+            margin-top: 15px;
+        }
+
+        .level-card {
+            background: white;
+            border: 3px solid var(--light-purple);
+            border-radius: 16px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .level-card.unlocked:hover {
+            transform: translateY(-5px);
+            border-color: var(--main-purple);
+            box-shadow: 0 5px 15px rgba(147, 51, 234, 0.2);
+        }
+
+        .level-card.locked {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .level-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-purple);
+        }
+
+        .level-stars {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-top: 4px;
+        }
+
+        /* Gameplay UI */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background: var(--bg-purple);
+            padding: 10px 15px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--dark-purple);
+        }
+
+        .heart { color: #ef4444; }
+        .star { color: var(--gold); }
+        .timer { color: #d97706; }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--main-purple), var(--pastel-pink));
+            transition: width 0.3s;
+        }
+
+        .thai-translation {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--dark-purple);
+            background: var(--pastel-cream);
+            padding: 12px 18px;
+            border-radius: 16px;
+            width: 100%;
+            margin-bottom: 15px;
+            border: 2px solid #fde68a;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Word Zones */
+        .sentence-zone {
+            min-height: 85px;
+            width: 100%;
+            background: white;
+            border: 3px dashed var(--main-purple);
+            border-radius: 18px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-content: flex-start;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+
+        .sentence-zone.correct-flash {
+            animation: pulseGreen 0.6s ease;
+        }
+
+        .sentence-zone.wrong-flash {
+            animation: shakeRed 0.5s ease;
+        }
+
+        @keyframes pulseGreen {
+            0% { background: white; }
+            50% { background: var(--pastel-green); border-color: #22c55e; }
+            100% { background: white; }
+        }
+
+        @keyframes shakeRed {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); background: var(--pastel-red); }
+            40%, 80% { transform: translateX(8px); background: var(--pastel-red); }
+        }
+
+        .words-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 15px;
+            min-height: 100px;
+        }
+
+        .word-tile {
+            background: white;
+            border: 2px solid var(--light-purple);
+            color: var(--dark-purple);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            transition: all 0.15s;
+        }
+
+        .word-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--main-purple);
+            background: var(--bg-purple);
+        }
+
+        .word-tile:active {
+            transform: scale(0.95);
+        }
+
+        /* Modal Overlay */
+        .modal {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(46, 16, 101, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 4px solid var(--light-purple);
+        }
+
+        .modal-icon { font-size: 4rem; margin-bottom: 10px; }
+        .modal-title { font-size: 1.6rem; color: var(--dark-purple); font-weight: bold; margin-bottom: 10px; }
+        .modal-desc { font-size: 1rem; color: #475569; margin-bottom: 20px; }
+
+        @media (max-width: 480px) {
+            .game-container { min-height: 98vh; margin: 0; border-radius: 0; border: none; }
+            .main-title { font-size: 1.6rem; }
+            .word-tile { padding: 6px 10px; font-size: 0.9rem; }
+            .thai-translation { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="header-bar">
+            <div class="game-title"><span>🧹</span> Witch Escape</div>
+            <div>
+                <button class="btn-icon" onclick="showScreen('startScreen')">🏠 หน้าแรก</button>
+                <button class="btn-icon" onclick="showScreen('levelScreen')">🗺️ ด่าน</button>
+            </div>
+        </div>
+
+        <div id="startScreen" class="screen active">
+            <div class="witch-icon">🧙‍♀️✨</div>
+            <h1 class="main-title">คาถาและแม่มด</h1>
+            <p class="subtitle">Escape the Witch's Spell!</p>
+
+            <div class="story-box">
+                📖 <b>เรื่องเล่า:</b> คุณหลงเข้ามาในป่าเวทมนตร์และถูกแม่มดร้ายกักขังไว้! ทางเดียวที่จะเอาชีวิตรอดและถอดรหัสคาถาเพื่อหาทางกลับบ้าน คือการเรียงประโยคภาษาอังกฤษให้ถูกต้องตามหลัก Grammar ระวังคำหลอกให้ดีล่ะ!
+            </div>
+
+            <button class="btn" onclick="startGame()">▶️ เริ่มเล่นเกม</button>
+            <button class="btn btn-secondary" onclick="showScreen('levelScreen')">เลือกด่าน</button>
+            
+            <div style="margin-top: 15px; font-size: 0.85rem; color: #6b21a8;">
+                💡 <b>วิธีเล่น:</b> แตะเลือกคำศัพท์เรียงให้ตรงกับประโยคภาษาไทย หากสะกดถูกจะได้ผ่านไปด่านถัดไป!
+            </div>
+        </div>
+
+        <div id="levelScreen" class="screen">
+            <h2 style="color: var(--dark-purple); margin-bottom: 10px;">เลือกด่านการเรียนรู้</h2>
+            <div class="level-grid" id="levelGrid">
+                </div>
+        </div>
+
+        <div id="gameScreen" class="screen">
+            <div class="status-bar">
+                <div><span class="heart">❤️</span> <span id="hpDisplay">5</span></div>
+                <div>ด่าน <span id="levelDisplay">1</span>/10 (<span id="questionNum">1</span>/10)</div>
+                <div><span class="timer">⏳</span> <span id="timeDisplay">30</span>s</div>
+                <div><span class="star">⭐</span> <span id="starsDisplay">0</span></div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="thai-translation" id="thaiSentence">
+                กำลังโหลดคำถาม...
+            </div>
+
+            <div class="sentence-zone" id="sentenceZone">
+                </div>
+
+            <div class="words-pool" id="wordsPool">
+                </div>
+
+            <button class="btn btn-green" onclick="checkAnswer()" style="width: 100%; margin: 0;">✨ ตรวจคำตอบ</button>
+        </div>
+
+        <div class="modal" id="gameModal">
+            <div class="modal-content">
+                <div class="modal-icon" id="modalIcon">🎉</div>
+                <div class="modal-title" id="modalTitle">ผ่านด่านแล้ว!</div>
+                <div class="modal-desc" id="modalDesc">คุณทำได้อย่างเยี่ยมยอด!</div>
+                <div id="modalButtons">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* FULL GAME DATA ACCORDING TO SPEC */
+        const gameData = [
+            {
+                level: 1,
+                name: "พบแม่มด (Meeting the Witch)",
+                time: 30, hp: 5, distractors: 0,
+                sentences: [
+                    { th: "แม่มดอาศัยอยู่ในป่าลึก", en: "The witch lives in a deep forest." },
+                    { th: "แม่มดกำลังปรุงยาวิเศษในหม้อ", en: "The witch is making a magic potion in a cauldron." },
+                    { th: "แม่มดสวมหมวกสีดำใบใหญ่", en: "The witch is wearing a large black hat." },
+                    { th: "แม่มดบินด้วยไม้กวาดทุกคืน", en: "The witch flies on a broomstick every night." },
+                    { th: "แมวดำเป็นเพื่อนของแม่มด", en: "A black cat is the witch's companion." },
+                    { th: "แม่มดใช้เวทมนตร์เพื่อป้องกันบ้านของเธอ", en: "The witch uses magic to protect her house." },
+                    { th: "ทุกคนกลัวแม่มดคนนั้น", en: "Everyone is afraid of that witch." },
+                    { th: "แม่มดกำลังร่ายคาถา", en: "The witch is casting a spell." },
+                    { th: "แม่มดมีหนังสือเวทมนตร์เล่มใหญ่", en: "The witch has a large spellbook." },
+                    { th: "แม่มดหัวเราะเสียงดัง", en: "The witch laughs loudly." }
+                ]
+            },
+            {
+                level: 2,
+                name: "ป่าต้องสาป (The Cursed Forest)",
+                time: 30, hp: 5, distractors: 0,
+                sentences: [
+                    { th: "แม่มดสามารถเปลี่ยนคนให้เป็นกบได้", en: "The witch can turn people into frogs." },
+                    { th: "เด็กคนนั้นหลงทางและพบกระท่อมของแม่มด", en: "The child got lost and found the witch's cottage." },
+                    { th: "แม่มดชอบเก็บสมุนไพรในป่า", en: "The witch likes to collect herbs in the forest." },
+                    { th: "แม่มดมองมาที่ฉันด้วยรอยยิ้มลึกลับ", en: "The witch looked at me with a mysterious smile." },
+                    { th: "ฉันได้ยินเสียงหัวเราะของแม่มดเมื่อคืนนี้", en: "I heard the witch's laughter last night." },
+                    { th: "แม่มดทำนายอนาคตด้วยลูกแก้ววิเศษ", en: "The witch predicts the future with a crystal ball." },
+                    { th: "คาถาของแม่มดทรงพลังมาก", en: "The witch's spell is very powerful." },
+                    { th: "ไม่มีใครกล้าเข้าไปในบ้านของแม่มด", en: "No one dares to enter the witch's house." },
+                    { th: "แม่มดหายตัวไปในหมอก", en: "The witch disappeared into the fog." },
+                    { th: "แม่มดกำลังมองหาคนที่จะช่วยเธอ", en: "The witch is looking for someone to help her." }
+                ]
+            },
+            {
+                level: 3,
+                name: "กระท่อมลึกลับ (The Mysterious Cottage)",
+                time: 20, hp: 5, distractors: 2,
+                sentences: [
+                    { th: "แม่มดกำลังตามหาฉัน", en: "The witch is looking for me." },
+                    { th: "ฉันเห็นแม่มดยืนอยู่หน้าประตู", en: "I saw the witch standing in front of the door." },
+                    { th: "แม่มดเดินเข้ามาอย่างเงียบ ๆ", en: "The witch walked in quietly." },
+                    { th: "อย่าเข้าใกล้แม่มดคนนั้น", en: "Don't go near that witch." },
+                    { th: "แม่มดซ่อนตัวอยู่หลังต้นไม้", en: "The witch is hiding behind a tree." },
+                    { th: "แม่มดกำลังถือไม้กายสิทธิ์", en: "The witch is holding a magic wand." },
+                    { th: "ฉันได้ยินเสียงฝีเท้าของแม่มด", en: "I heard the witch's footsteps." },
+                    { th: "แม่มดกำลังมองมาที่เรา", en: "The witch is looking at us." },
+                    { th: "ประตูเปิดออกเพราะเวทมนตร์ของแม่มด", en: "The door opened because of the witch's magic." },
+                    { th: "แม่มดทำให้ทั้งห้องมืดลง", en: "The witch made the whole room dark." }
+                ]
+            },
+            {
+                level: 4,
+                name: "ซ่อนตัว (Hide and Seek)",
+                time: 20, hp: 5, distractors: 2,
+                sentences: [
+                    { th: "ฉันไม่เชื่อคำพูดของแม่มด", en: "I don't believe the witch's words." },
+                    { th: "แม่มดกำลังยิ้มให้ฉัน", en: "The witch is smiling at me." },
+                    { th: "แม่มดเรียกชื่อของฉัน", en: "The witch called my name." },
+                    { th: "ฉันวิ่งหนีแม่มดอย่างรวดเร็ว", en: "I ran away from the witch quickly." },
+                    { th: "แม่มดหยุดอยู่ตรงหน้าฉัน", en: "The witch stopped in front of me." },
+                    { th: "แม่มดหายไปในพริบตา", en: "The witch vanished in the blink of an eye." },
+                    { th: "แม่มดกำลังเฝ้าทางออก", en: "The witch is guarding the exit." },
+                    { th: "แม่มดทิ้งร่องรอยเวทมนตร์ไว้", en: "The witch left magical traces behind." },
+                    { th: "ฉันพยายามซ่อนตัวจากแม่มด", en: "I tried to hide from the witch." },
+                    { th: "แม่มดกำลังเข้าใกล้พวกเรา", en: "The witch is getting closer to us." }
+                ]
+            },
+            {
+                level: 5,
+                name: "ถูกไล่ล่า (The Chase Begins)",
+                time: 20, hp: 5, distractors: 2,
+                sentences: [
+                    { th: "แม่มดกำลังไล่ตามเด็กคนนั้น", en: "The witch is chasing the child." },
+                    { th: "ฉันเห็นเงาของแม่มดบนกำแพง", en: "I saw the witch's shadow on the wall." },
+                    { th: "แม่มดเปิดหน้าต่างช้า ๆ", en: "The witch opened the window slowly." },
+                    { th: "แม่มดกำลังรออยู่ข้างนอก", en: "The witch is waiting outside." },
+                    { th: "ฉันซ่อนตัวอยู่ใต้โต๊ะเพื่อหนีแม่มด", en: "I hid under the table to escape from the witch." },
+                    { th: "แม่มดเดินวนรอบบ้าน", en: "The witch walked around the house." },
+                    { th: "แม่มดได้ยินเสียงของฉัน", en: "The witch heard my voice." },
+                    { th: "แม่มดกำลังค้นหาบางสิ่ง", en: "The witch is searching for something." },
+                    { th: "ฉันปิดประตูทันเวลาก่อนที่แม่มดจะเข้ามา", en: "I closed the door just before the witch came in." },
+                    { th: "แม่มดมองไปรอบ ๆ ห้อง", en: "The witch looked around the room." }
+                ]
+            },
+            {
+                level: 6,
+                name: "เวทมนตร์อันตราย (Dangerous Magic)",
+                time: 20, hp: 5, distractors: 2,
+                sentences: [
+                    { th: "ฉันพยายามไม่ส่งเสียง", en: "I tried not to make a sound." },
+                    { th: "แม่มดเดินผ่านฉันไปโดยไม่เห็นฉัน", en: "The witch walked past me without seeing me." },
+                    { th: "แม่มดหยิบขวดเวทมนตร์ขึ้นมา", en: "The witch picked up a magic bottle." },
+                    { th: "แม่มดกำลังฟังคาถาโบราณ", en: "The witch is listening to an ancient spell." },
+                    { th: "แม่มดทำไฟดับด้วยเวทมนตร์", en: "The witch turned off the lights with magic." },
+                    { th: "ฉันกลัวสายตาของแม่มด", en: "I was afraid of the witch's eyes." },
+                    { th: "แม่มดเดินเข้าไปในถ้ำ", en: "The witch walked into the cave." },
+                    { th: "แม่มดไม่สามารถจับฉันได้", en: "The witch couldn't catch me." },
+                    { th: "ฉันวิ่งออกจากบ้านของแม่มด", en: "I ran out of the witch's house." },
+                    { th: "ในที่สุดฉันก็หนีจากแม่มดได้สำเร็จ", en: "In the end, I managed to escape from the witch." }
+                ]
+            },
+            {
+                level: 7,
+                name: "หนีออกจากบ้าน (Escape the House)",
+                time: 20, hp: 4, distractors: 4,
+                sentences: [
+                    { th: "แม่มดกำลังมองหาทางเข้า", en: "The witch is looking for the entrance." },
+                    { th: "ฉันเห็นแม่มดจากหน้าต่าง", en: "I saw the witch through the window." },
+                    { th: "แม่มดเดินช้าลง", en: "The witch slowed down." },
+                    { th: "แม่มดได้กลิ่นของฉัน", en: "The witch smelled me." },
+                    { th: "ฉันไม่อยากเจอแม่มดอีก", en: "I don't want to see the witch again." },
+                    { th: "แม่มดเดินเข้าป่า", en: "The witch walked into the forest." },
+                    { th: "แม่มดกำลังถือโคมไฟ", en: "The witch is carrying a lantern." },
+                    { th: "ฉันซ่อนอยู่หลังประตู", en: "I hid behind the door." },
+                    { th: "แม่มดกำลังฟังเสียงแปลก ๆ", en: "The witch is listening to a strange sound." },
+                    { th: "แม่มดหยุดเดินทันที", en: "The witch stopped walking immediately." }
+                ]
+            },
+            {
+                level: 8,
+                name: "ทางรอดในป่า (The Way Out)",
+                time: 20, hp: 4, distractors: 4,
+                sentences: [
+                    { th: "ฉันไม่ขยับเลย", en: "I didn't move at all." },
+                    { th: "แม่มดเปิดตู้ทีละบาน", en: "The witch opened each cabinet one by one." },
+                    { th: "แม่มดเดินผ่านหน้าต่างไป", en: "The witch walked past the window." },
+                    { th: "ฉันได้ยินเสียงไม้กวาดของแม่มด", en: "I heard the witch's broomstick." },
+                    { th: "แม่มดมองขึ้นไปบนเพดาน", en: "The witch looked up at the ceiling." },
+                    { th: "ฉันรีบวิ่งไปที่ประตูหลัง", en: "I quickly ran to the back door." },
+                    { th: "แม่มดกำลังเดินตามรอยเท้า", en: "The witch is following the footprints." },
+                    { th: "แม่มดอยู่ใกล้กว่าที่ฉันคิด", en: "The witch is closer than I thought." },
+                    { th: "ฉันได้ยินแม่มดเรียกชื่อฉัน", en: "I heard the witch call my name." },
+                    { th: "แม่มดกำลังยืนอยู่หน้าบ้าน", en: "The witch is standing in front of the house." }
+                ]
+            },
+            {
+                level: 9,
+                name: "การเผชิญหน้าครั้งสุดท้าย (The Final Encounter)",
+                time: 20, hp: 3, distractors: 4,
+                sentences: [
+                    { th: "ฉันรีบซ่อนตัวในตู้เสื้อผ้า", en: "I quickly hid in the closet." },
+                    { th: "แม่มดกำลังเคาะประตู", en: "The witch is knocking on the door." },
+                    { th: "แม่มดมองเข้าไปในห้อง", en: "The witch looked into the room." },
+                    { th: "ฉันกลั้นหายใจด้วยความกลัว", en: "I held my breath in fear." },
+                    { th: "แม่มดเดินขึ้นบันได", en: "The witch walked upstairs." },
+                    { th: "ฉันได้ยินเสียงหัวเราะของแม่มดอีกครั้ง", en: "I heard the witch laugh again." },
+                    { th: "แม่มดกำลังค้นทุกห้อง", en: "The witch is searching every room." },
+                    { th: "ฉันรีบปิดไฟทั้งหมด", en: "I quickly turned off all the lights." },
+                    { th: "แม่มดหยุดอยู่หน้าห้องของฉัน", en: "The witch stopped in front of my room." },
+                    { th: "ฉันไม่รู้ว่าแม่มดอยู่ที่ไหน", en: "I don't know where the witch is." }
+                ]
+            },
+            {
+                level: 10,
+                name: "หลบหนีสำเร็จ (The Great Escape)",
+                time: 20, hp: 3, distractors: 4,
+                sentences: [
+                    { th: "แม่มดเดินออกจากบ้าน", en: "The witch walked out of the house." },
+                    { th: "ฉันค่อย ๆ เปิดประตู", en: "I slowly opened the door." },
+                    { th: "แม่มดหันกลับมามองฉัน", en: "The witch turned around and looked at me." },
+                    { th: "ฉันรีบวิ่งให้เร็วที่สุด", en: "I ran as fast as I could." },
+                    { th: "แม่มดไม่หยุดไล่ตามฉัน", en: "The witch didn't stop chasing me." },
+                    { th: "ฉันปีนข้ามรั้วเพื่อหนีแม่มด", en: "I climbed over the fence to escape from the witch." },
+                    { th: "แม่มดหลงทางในป่า", en: "The witch got lost in the forest." },
+                    { th: "ฉันซ่อนตัวจนแม่มดจากไป", en: "I stayed hidden until the witch left." },
+                    { th: "ในที่สุดแม่มดก็เลิกตามหาฉัน", en: "Finally, the witch stopped looking for me." },
+                    { th: "ฉันหนีรอดจากแม่มดได้สำเร็จ", en: "I successfully escaped from the witch." }
+                ]
+            }
+        ];
+
+        const distractorPool = ["dragon", "apple", "sky", "run", "fast", "magic", "ghost", "darkness", "scary", "shadow", "book", "fire"];
+
+        // State Variables
+        let currentLevel = 0;
+        let currentQuestion = 0;
+        let hp = 5;
+        let stars = 0;
+        let timer = null;
+        let timeLeft = 30;
+        let unlockedLevels = [true, false, false, false, false, false, false, false, false, false];
+        let levelStars = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        let currentSentenceObj = null;
+
+        // Initialize Background Sparkles
+        function createSparkles() {
+            for (let i = 0; i < 15; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.width = Math.random() * 8 + 4 + 'px';
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        // Screen Navigation
+        function showScreen(screenId) {
+            clearInterval(timer);
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            if (screenId === 'levelScreen') renderLevelGrid();
+            closeModal();
+        }
+
+        // Render Level Grid
+        function renderLevelGrid() {
+            const grid = document.getElementById('levelGrid');
+            grid.innerHTML = '';
+            
+            gameData.forEach((lvl, idx) => {
+                const isUnlocked = unlockedLevels[idx];
+                const card = document.createElement('div');
+                card.className = `level-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+                
+                let starsText = '';
+                for(let i=0; i<3; i++) {
+                    starsText += i < levelStars[idx] ? '⭐' : '☆';
+                }
+
+                card.innerHTML = `
+                    <div class="level-number">${isUnlocked ? 'ด่าน ' + (idx + 1) : '🔒'}</div>
+                    <div style="font-size: 0.75rem; color: #475569; margin: 4px 0;">${lvl.name.split(' ')[0]}</div>
+                    <div class="level-stars">${isUnlocked ? starsText : 'ล็อกอยู่'}</div>
+                `;
+
+                if (isUnlocked) {
+                    card.onclick = () => startLevel(idx);
+                }
+                grid.appendChild(card);
+            });
+        }
+
+        // Start Game from Level 1
+        function startGame() {
+            startLevel(0);
+        }
+
+        // Start Specific Level
+        function startLevel(lvlIndex) {
+            currentLevel = lvlIndex;
+            currentQuestion = 0;
+            hp = gameData[currentLevel].hp;
+            showScreen('gameScreen');
+            loadQuestion();
+        }
+
+        // Load Question Function
+        function loadQuestion() {
+            clearInterval(timer);
+            const levelConfig = gameData[currentLevel];
+            currentSentenceObj = levelConfig.sentences[currentQuestion];
+
+            // Update UI Top Bar
+            document.getElementById('hpDisplay').innerText = hp;
+            document.getElementById('levelDisplay').innerText = currentLevel + 1;
+            document.getElementById('questionNum').innerText = currentQuestion + 1;
+            document.getElementById('starsDisplay').innerText = stars;
+            document.getElementById('thaiSentence').innerText = currentSentenceObj.th;
+            
+            // Progress Bar
+            let progress = ((currentQuestion) / 10) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Clear Zones
+            const sentenceZone = document.getElementById('sentenceZone');
+            const wordsPool = document.getElementById('wordsPool');
+            sentenceZone.innerHTML = '';
+            wordsPool.innerHTML = '';
+
+            // Tokenize Sentence
+            let correctWords = currentSentenceObj.en.match(/[\w']+|[^\w\s]/g) || [];
+            
+            // Distractors Handling
+            let extraWords = [];
+            if (levelConfig.distractors > 0) {
+                let shuffledDistractors = [...distractorPool].sort(() => 0.5 - Math.random());
+                extraWords = shuffledDistractors.slice(0, levelConfig.distractors);
+            }
+
+            // Combine and Shuffle Words
+            let allWords = [...correctWords, ...extraWords].sort(() => 0.5 - Math.random());
+
+            // Create Word Tiles
+            allWords.forEach((word, index) => {
+                let tile = document.createElement('div');
+                tile.className = 'word-tile';
+                tile.innerText = word;
+                tile.dataset.id = index;
+                tile.onclick = () => moveTile(tile);
+                wordsPool.appendChild(tile);
+            });
+
+            // Start Timer
+            timeLeft = levelConfig.time;
+            document.getElementById('timeDisplay').innerText = timeLeft;
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timeDisplay').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    handleWrongAnswer("หมดเวลาแล้ว!");
+                }
+            }, 1000);
+        }
+
+        // Move Tile between Pool and Target
+        function moveTile(tile) {
+            const sentenceZone = document.getElementById('sentenceZone');
+            const wordsPool = document.getElementById('wordsPool');
+
+            if (tile.parentElement === wordsPool) {
+                sentenceZone.appendChild(tile);
+            } else {
+                wordsPool.appendChild(tile);
+            }
+        }
+
+        // Check Answer Logic
+        function checkAnswer() {
+            const sentenceZone = document.getElementById('sentenceZone');
+            const selectedTiles = Array.from(sentenceZone.children);
+            
+            // Reconstruct User Answer String correctly accounting for punctuation spacing
+            let userAnswer = selectedTiles.map(t => t.innerText).join(' ')
+                .replace(/\s+([.,!?'"])/g, '$1');
+
+            if (userAnswer === currentSentenceObj.en) {
+                // Correct Answer
+                clearInterval(timer);
+                sentenceZone.classList.add('correct-flash');
+                setTimeout(() => sentenceZone.classList.remove('correct-flash'), 600);
+
+                stars += 1;
+                currentQuestion++;
+
+                if (currentQuestion >= 10) {
+                    // Level Completed
+                    handleLevelClear();
+                } else {
+                    setTimeout(loadQuestion, 500);
+                }
+            } else {
+                // Wrong Answer
+                handleWrongAnswer("เรียงประโยคยังไม่ถูกต้องตามหลัก Grammar!");
+            }
+        }
+
+        // Handle Wrong Answer
+        function handleWrongAnswer(msg) {
+            const sentenceZone = document.getElementById('sentenceZone');
+            sentenceZone.classList.add('wrong-flash');
+            setTimeout(() => sentenceZone.classList.remove('wrong-flash'), 500);
+
+            hp--;
+            document.getElementById('hpDisplay').innerText = hp;
+
+            if (hp <= 0) {
+                clearInterval(timer);
+                showModal('💀', 'คุณเสียชีวิต', 'คุณถูกพลังเวทมนตร์ของแม่มดจับได้แล้ว!', [
+                    { text: '🔄 ลองใหม่อีกครั้ง', class: 'btn', action: () => startLevel(currentLevel) },
+                    { text: '🏠 หน้าแรก', class: 'btn btn-secondary', action: () => showScreen('startScreen') }
+                ]);
+            }
+        }
+
+        // Handle Level Clear
+        function handleLevelClear() {
+            // Unlock Next Level
+            if (currentLevel + 1 < gameData.length) {
+                unlockedLevels[currentLevel + 1] = true;
+            }
+
+            // Calculate Stars earned for level
+            let earnedStars = hp >= 4 ? 3 : (hp >= 2 ? 2 : 1);
+            if (earnedStars > levelStars[currentLevel]) {
+                levelStars[currentLevel] = earnedStars;
+            }
+
+            if (currentLevel === 9) {
+                // Win Entire Game
+                showModal('🏆✨', 'ยินดีด้วย คุณรอดแล้ว!', 'คุณสามารถเอาชีวิตรอดและถอดรหัสคาถาจากแม่มดได้สำเร็จทุกด่าน!', [
+                    { text: '🎮 เล่นใหม่อีกครั้ง', class: 'btn', action: () => startLevel(0) },
+                    { text: '🏠 กลับหน้าหลัก', class: 'btn btn-secondary', action: () => showScreen('startScreen') }
+                ]);
+            } else {
+                // Next Level Option
+                showModal('🌟', 'ผ่านด่าน ' + (currentLevel + 1) + ' แล้ว!', 'คุณเก่งมาก! คาถาต่อไปกำลังรอคุณอยู่', [
+                    { text: '▶️ เริ่มด่านถัดไป', class: 'btn', action: () => startLevel(currentLevel + 1) },
+                    { text: '🗺️ เมนูด่าน', class: 'btn btn-secondary', action: () => showScreen('levelScreen') },
+                    { text: '🏠 หน้าหลัก', class: 'btn-icon', action: () => showScreen('startScreen') }
+                ]);
+            }
+        }
+
+        // Modal Handler
+        function showModal(icon, title, desc, buttons) {
+            document.getElementById('modalIcon').innerText = icon;
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            
+            const btnContainer = document.getElementById('modalButtons');
+            btnContainer.innerHTML = '';
+
+            buttons.forEach(b => {
+                let btn = document.createElement('button');
+                btn.className = b.class;
+                btn.innerText = b.text;
+                btn.style.margin = '5px';
+                btn.onclick = b.action;
+                btnContainer.appendChild(btn);
+            });
+
+            document.getElementById('gameModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
